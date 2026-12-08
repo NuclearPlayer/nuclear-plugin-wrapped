@@ -1,0 +1,34 @@
+{
+  "name": "nuclear-plugin-wrapped",
+  "version": "0.1.0",
+  "description": "",
+  "author": "nukeop",
+  "license": "AGPL-3.0-only",
+  "main": "src/index.ts",
+  "type": "module",
+  "nuclear": {
+    "displayName": "Wrapped",
+    "category": "other",
+    "permissions": []
+  },
+  "keywords": [
+    "nuclear",
+    "plugin",
+    "wrapped",
+    "history",
+    "stats"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NuclearPlayer/nuclear-plugin-wrapped.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NuclearPlayer/nuclear-plugin-wrapped/issues"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@nuclearplayer/plugin-sdk": "^2.10.0"
+  }
+}
