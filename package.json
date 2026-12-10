@@ -1,7 +1,7 @@
 {
   "name": "nuclear-plugin-wrapped",
   "version": "0.1.0",
-  "description": "",
+  "description": "Year in review of your listening history",
   "author": "nukeop",
   "license": "AGPL-3.0-only",
   "main": "src/index.ts",
