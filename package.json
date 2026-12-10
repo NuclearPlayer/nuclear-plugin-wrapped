@@ -29,6 +29,6 @@
     "src"
   ],
   "dependencies": {
-    "@nuclearplayer/plugin-sdk": "^2.10.0"
+    "@nuclearplayer/plugin-sdk": "^2.11.0"
   }
 }
