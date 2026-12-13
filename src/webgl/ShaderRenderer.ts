@@ -1,11 +1,13 @@
 const MAX_PIXEL_RATIO = 2;
-const FULLSCREEN_TRIANGLE = new Float32Array([-1, -1, 3, -1, -1, 3]);
 
-const VERTEX_SOURCE = [
-  '#version 300 es',
-  'in vec2 position;',
-  'void main() { gl_Position = vec4(position, 0.0, 1.0); }',
-].join('\n');
+const VERTEX_SHADER = `#version 300 es
+in vec2 position;
+void main() {
+  gl_Position = vec4(position, 0.0, 1.0);
+}
+`;
+
+const FULLSCREEN_TRIANGLE = new Float32Array([-1, -1, 3, -1, -1, 3]);
 
 export type UniformValue = number | readonly number[];
 export type Uniforms = Record<string, UniformValue>;
@@ -14,40 +16,53 @@ export class ShaderRenderer {
   readonly #canvas: HTMLCanvasElement;
   readonly #gl: WebGL2RenderingContext;
   readonly #program: WebGLProgram;
-  readonly #buffer: WebGLBuffer;
-  readonly #observer: ResizeObserver;
-  readonly #locations = new Map<string, WebGLUniformLocation | null>();
+  readonly #resizeObserver: ResizeObserver;
   #pixelRatio = 1;
 
-  constructor(canvas: HTMLCanvasElement, fragmentSource: string) {
-    const gl = canvas.getContext('webgl2', { antialias: false });
+  constructor(canvas: HTMLCanvasElement, fragmentShader: string) {
+    const gl = canvas.getContext('webgl2');
     if (!gl) {
       throw new Error('WebGL2 is not available');
     }
+
     this.#canvas = canvas;
     this.#gl = gl;
-    this.#program = this.#createProgram(fragmentSource);
-    this.#buffer = this.#createTriangle();
-    this.#observer = new ResizeObserver(() => this.#resize());
-    this.#observer.observe(canvas);
+    this.#program = this.#createProgram(fragmentShader);
+    this.#uploadTriangle();
+
+    this.#resizeObserver = new ResizeObserver(() => this.#resize());
+    this.#resizeObserver.observe(canvas);
     this.#resize();
   }
 
   draw(uniforms: Uniforms) {
-    const gl = this.#gl;
     this.#setUniform('u_resolution', [this.#canvas.width, this.#canvas.height]);
     this.#setUniform('u_pixelRatio', this.#pixelRatio);
     for (const [name, value] of Object.entries(uniforms)) {
       this.#setUniform(name, value);
     }
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    this.#gl.drawArrays(this.#gl.TRIANGLES, 0, 3);
   }
 
   dispose() {
-    this.#observer.disconnect();
-    this.#gl.deleteBuffer(this.#buffer);
+    this.#resizeObserver.disconnect();
     this.#gl.deleteProgram(this.#program);
     this.#gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+
+  #createProgram(fragmentShader: string) {
+    const gl = this.#gl;
+    const program = gl.createProgram();
+    gl.attachShader(program, this.#compile(gl.VERTEX_SHADER, VERTEX_SHADER));
+    gl.attachShader(program, this.#compile(gl.FRAGMENT_SHADER, fragmentShader));
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(`Shader linking failed: ${gl.getProgramInfoLog(program)}`);
+    }
+
+    gl.useProgram(program);
+    return program;
   }
 
   #compile(type: number, source: string) {
@@ -56,36 +71,24 @@ export class ShaderRenderer {
     if (!shader) {
       throw new Error('Could not create a shader');
     }
+
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
+
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
       throw new Error(`Shader compilation failed: ${gl.getShaderInfoLog(shader)}`);
     }
     return shader;
   }
 
-  #createProgram(fragmentSource: string) {
+  #uploadTriangle() {
     const gl = this.#gl;
-    const program = gl.createProgram();
-    gl.attachShader(program, this.#compile(gl.VERTEX_SHADER, VERTEX_SOURCE));
-    gl.attachShader(program, this.#compile(gl.FRAGMENT_SHADER, fragmentSource));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      throw new Error(`Shader linking failed: ${gl.getProgramInfoLog(program)}`);
-    }
-    gl.useProgram(program);
-    return program;
-  }
-
-  #createTriangle() {
-    const gl = this.#gl;
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, FULLSCREEN_TRIANGLE, gl.STATIC_DRAW);
+
     const position = gl.getAttribLocation(this.#program, 'position');
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    return buffer;
   }
 
   #resize() {
@@ -95,16 +98,10 @@ export class ShaderRenderer {
     this.#gl.viewport(0, 0, this.#canvas.width, this.#canvas.height);
   }
 
-  #location(name: string) {
-    if (!this.#locations.has(name)) {
-      this.#locations.set(name, this.#gl.getUniformLocation(this.#program, name));
-    }
-    return this.#locations.get(name) ?? null;
-  }
-
   #setUniform(name: string, value: UniformValue) {
     const gl = this.#gl;
-    const location = this.#location(name);
+    const location = gl.getUniformLocation(this.#program, name);
+
     if (typeof value === 'number') {
       gl.uniform1f(location, value);
       return;
@@ -113,6 +110,10 @@ export class ShaderRenderer {
       gl.uniform2fv(location, value);
       return;
     }
-    gl.uniform3fv(location, value);
+    if (value.length === 3) {
+      gl.uniform3fv(location, value);
+      return;
+    }
+    throw new Error(`Uniform ${name} has an unsupported size: ${value.length}`);
   }
 }

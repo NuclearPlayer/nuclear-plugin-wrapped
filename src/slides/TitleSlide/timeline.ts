@@ -3,4 +3,5 @@ export const TITLE_TIMELINE = {
   firstDigitDelayMs: 300,
   digitStaggerMs: 110,
   nukiDelayMs: 850,
+  startButtonDelayMs: 1100,
 };

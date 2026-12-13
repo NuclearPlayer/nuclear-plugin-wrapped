@@ -7,7 +7,7 @@ export const NukiSticker: FC = () => (
   <img
     src={NUKI_IMAGE_URL}
     alt=""
-    className="wrapped-rise w-60 shrink-0 drop-shadow-[6px_6px_0_var(--border)]"
+    className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both w-60 shrink-0 duration-500 ease-out drop-shadow-[6px_6px_0_var(--border)]"
     style={{ animationDelay: `${TITLE_TIMELINE.nukiDelayMs}ms` }}
   />
 );

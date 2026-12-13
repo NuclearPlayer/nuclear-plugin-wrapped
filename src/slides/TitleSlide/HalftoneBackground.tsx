@@ -1,40 +1,22 @@
-import { type FC, useEffect, useMemo, useRef } from 'react';
+import type { FC } from 'react';
 
-import { readThemeColor, type Rgb } from '../../theme/readThemeColor';
-import { useShaderAnimation } from '../../webgl/useShaderAnimation';
+import { useThemeColor } from '../../theme/useThemeColor';
+import { ShaderCanvas } from '../../webgl/ShaderCanvas';
 import { HALFTONE_SHADER } from './halftoneShader';
-
-type Palette = Record<string, Rgb>;
 
 type HalftoneBackgroundProps = {
   onError: (error: Error) => void;
 };
 
-const readPalette = (element: Element): Palette => ({
-  u_background: readThemeColor(element, '--background'),
-  u_ink: readThemeColor(element, '--border'),
-});
-
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export const HalftoneBackground: FC<HalftoneBackgroundProps> = ({ onError }) => {
-  const paletteRef = useRef<Palette>({});
-  const reducedMotion = useMemo(prefersReducedMotion, []);
+  const background = useThemeColor('--background');
+  const dots = useThemeColor('--border');
 
-  const uniformsAt = (elapsedMs: number) => {
-    if (reducedMotion) {
-      return { ...paletteRef.current, u_time: 0 };
-    }
-    return { ...paletteRef.current, u_time: elapsedMs / 1000 };
-  };
-
-  const canvasRef = useShaderAnimation({ fragmentSource: HALFTONE_SHADER, uniformsAt, onError });
-
-  useEffect(() => {
-    if (canvasRef.current) {
-      paletteRef.current = readPalette(canvasRef.current);
-    }
-  }, [canvasRef]);
-
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block size-full" />;
+  return (
+    <ShaderCanvas
+      shader={HALFTONE_SHADER}
+      uniforms={{ u_background: background, u_dots: dots }}
+      onError={onError}
+    />
+  );
 };
