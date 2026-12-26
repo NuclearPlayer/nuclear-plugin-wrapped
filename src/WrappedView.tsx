@@ -1,5 +1,5 @@
 import type { CustomViewComponent } from '@nuclearplayer/plugin-sdk';
-import { EmptyState } from '@nuclearplayer/ui';
+import { Button, EmptyState } from '@nuclearplayer/ui';
 
 import { CircleWipe } from './deck/CircleWipe';
 import { SlideDeck } from './deck/SlideDeck';
@@ -25,23 +25,26 @@ export const WrappedView: CustomViewComponent = ({ api }) => {
   const navigation = useSlideNavigation(CONTENT_SLIDES.length + 1);
   const { data: stats, status, error } = useWrappedStats(api);
 
-  const renderSlide = (contentIndex: number) => {
+  const renderScreen = (screen: 'title' | 'deck') => {
     if (!stats) {
       return (
-        <EmptyState
-          className="h-full"
-          title={NO_STATS_MESSAGES[status]}
-          description={error?.message}
-        />
+        <TitleSlide api={api}>
+          <EmptyState
+            className="items-start p-0 text-left"
+            title={NO_STATS_MESSAGES[status]}
+            description={error?.message}
+          />
+        </TitleSlide>
       );
     }
-    const Slide = CONTENT_SLIDES[contentIndex];
-    return <Slide api={api} stats={stats} />;
-  };
-
-  const renderScreen = (screen: 'title' | 'deck') => {
     if (screen === 'title') {
-      return <TitleSlide api={api} onStart={() => navigation.goTo(1)} />;
+      return (
+        <TitleSlide api={api}>
+          <Button size="lg" onClick={() => navigation.goTo(1)}>
+            Start
+          </Button>
+        </TitleSlide>
+      );
     }
     return (
       <SlideDeck
@@ -52,14 +55,17 @@ export const WrappedView: CustomViewComponent = ({ api }) => {
         onSelect={(index) => navigation.goTo(index + 1)}
         onBack={navigation.previous}
         onNext={navigation.next}
-        renderSlide={renderSlide}
+        renderSlide={(index) => {
+          const Slide = CONTENT_SLIDES[index];
+          return <Slide api={api} stats={stats} />;
+        }}
       />
     );
   };
 
   return (
     <CircleWipe
-      className="h-full min-h-[600px]"
+      className="h-full"
       layerKey={screenFor(navigation.index)}
       direction={navigation.direction}
       renderLayer={renderScreen}

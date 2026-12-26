@@ -16,7 +16,7 @@ const playCountOf = (track: RankedTrack) => formatPlays(track.plays);
 
 export const TopTrackSlide: FC<ContentSlideProps> = ({ api, stats }) => (
   <SlideFrame api={api} shader={SOUND_RINGS_SHADER}>
-    <div className="mx-auto flex h-full w-full max-w-5xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4">
       <SlideHeading
         text="Your top tracks"
         delayMs={TOP_TRACK_TIMELINE.headingDelayMs}

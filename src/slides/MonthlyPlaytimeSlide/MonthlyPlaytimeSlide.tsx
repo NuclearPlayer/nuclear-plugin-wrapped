@@ -8,7 +8,7 @@ import { PlaytimeCard } from './PlaytimeCard';
 import { MONTHLY_TIMELINE } from './timeline';
 
 export const MonthlyPlaytimeSlide: FC<ContentSlideProps> = ({ api, stats }) => (
-  <SlideFrame api={api} shader={HALFTONE_SHADER}>
+  <SlideFrame api={api} shader={HALFTONE_SHADER} hasChart>
     <div className="mx-auto flex h-full w-full max-w-5xl flex-col gap-4">
       <SlideHeading
         text="Your playtime by month"

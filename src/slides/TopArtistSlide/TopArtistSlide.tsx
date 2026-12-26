@@ -15,7 +15,7 @@ export const TopArtistSlide: FC<ContentSlideProps> = ({ api, stats }) => {
   return (
     <SlideFrame api={api} shader={PAPER_LAYERS_SHADER}>
       <div
-        className="animate-in zoom-in-105 slide-in-from-top-2 flex h-full items-center justify-center gap-10 p-6 ease-out"
+        className="animate-in zoom-in-105 slide-in-from-top-2 flex flex-1 flex-wrap content-center items-center justify-center gap-10 py-6 ease-out"
         style={animationTiming(impact, TOP_ARTIST_TIMELINE.punchDurationMs)}
       >
         {runnersUp.length > 0 && <CountdownList runnersUp={runnersUp} />}

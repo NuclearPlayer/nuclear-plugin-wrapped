@@ -8,7 +8,7 @@ import { computeWrappedStats } from './stats/computeWrappedStats';
 
 const loadStats = async (api: NuclearPluginAPI) => {
   const plays = await loadPlays(api);
-  if (plays.length === 0) {
+  if (!plays.some((play) => play.artists.length > 0)) {
     return null;
   }
   return computeWrappedStats(plays);

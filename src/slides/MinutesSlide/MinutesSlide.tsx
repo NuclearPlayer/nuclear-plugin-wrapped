@@ -10,7 +10,7 @@ import { MINUTES_TIMELINE } from './timeline';
 
 export const MinutesSlide: FC<ContentSlideProps> = ({ api, stats }) => (
   <SlideFrame api={api} shader={LIQUID_STRIPES_SHADER}>
-    <div className="flex h-full flex-col items-center justify-center gap-4">
+    <div className="flex flex-1 flex-col items-center justify-center gap-4">
       <SlideHeading
         text="You listened for"
         delayMs={MINUTES_TIMELINE.headingDelayMs}

@@ -1,11 +1,10 @@
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 
 import type { NuclearPluginAPI } from '@nuclearplayer/plugin-sdk';
-import { Button } from '@nuclearplayer/ui';
 
 import { HALFTONE_SHADER } from '../../backgrounds/halftoneShader';
-import { SlideBackground } from '../../backgrounds/SlideBackground';
 import { animationTiming } from '../shared/timing';
+import { SlideFrame } from '../SlideFrame';
 import { FadeInPlace } from './FadeInPlace';
 import { NukiSticker } from './NukiSticker';
 import { TITLE_TIMELINE } from './timeline';
@@ -13,13 +12,12 @@ import { YearStamp } from './YearStamp';
 
 type TitleSlideProps = {
   api: NuclearPluginAPI;
-  onStart: () => void;
+  children: ReactNode;
 };
 
-export const TitleSlide: FC<TitleSlideProps> = ({ api, onStart }) => (
-  <section className="bg-background relative flex h-full items-center justify-center overflow-hidden">
-    <SlideBackground api={api} shader={HALFTONE_SHADER} />
-    <div className="relative flex items-end gap-12">
+export const TitleSlide: FC<TitleSlideProps> = ({ api, children }) => (
+  <SlideFrame api={api} shader={HALFTONE_SHADER}>
+    <div className="m-auto flex flex-wrap items-end justify-center gap-12">
       <div className="flex flex-col items-start gap-2">
         <p className="text-foreground text-5xl font-bold tracking-tight uppercase">
           <FadeInPlace delayMs={TITLE_TIMELINE.headingDelayMs}>
@@ -34,12 +32,10 @@ export const TitleSlide: FC<TitleSlideProps> = ({ api, onStart }) => (
             TITLE_TIMELINE.entryDurationMs,
           )}
         >
-          <Button size="lg" onClick={onStart}>
-            Start
-          </Button>
+          {children}
         </div>
       </div>
       <NukiSticker />
     </div>
-  </section>
+  </SlideFrame>
 );

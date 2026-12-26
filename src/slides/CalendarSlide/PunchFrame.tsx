@@ -10,7 +10,7 @@ type PunchFrameProps = {
 
 export const PunchFrame: FC<PunchFrameProps> = ({ punchDelayMs, children }) => (
   <div
-    className="animate-in zoom-in-104 fill-mode-forwards flex h-full flex-col justify-center gap-4 p-6 ease-out"
+    className="animate-in zoom-in-104 fill-mode-forwards flex flex-1 flex-col justify-center gap-4 p-6 ease-out"
     style={animationTiming(punchDelayMs, CALENDAR_TIMELINE.punchDurationMs)}
   >
     {children}
