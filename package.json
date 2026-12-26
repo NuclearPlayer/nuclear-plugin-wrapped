@@ -1,6 +1,6 @@
 {
   "name": "nuclear-plugin-wrapped",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Year in review of your listening history",
   "author": "nukeop",
   "license": "AGPL-3.0-only",
@@ -17,7 +17,11 @@
     "displayName": "Wrapped",
     "categories": [
       "other"
-    ]
+    ],
+    "icon": {
+      "type": "link",
+      "link": "https://raw.githubusercontent.com/nukeop/nuclear/master/packages/website/public/images/nuki-mid.svg"
+    }
   },
   "dependencies": {
     "@nuclearplayer/plugin-sdk": "^2.12.0",
