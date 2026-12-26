@@ -36,7 +36,7 @@ export const ContributionChart: FC<ContributionChartProps> = ({
       {monthLabels.map((label) => (
         <span
           key={label.text}
-          className="text-foreground w-0 overflow-visible text-[13px] font-bold whitespace-nowrap"
+          className="text-foreground w-0 overflow-visible text-xs font-bold whitespace-nowrap"
           style={{ gridColumn: weekLine(label.column), gridRow: MONTH_ROW }}
         >
           {label.text}

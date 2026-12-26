@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import { Box } from '@nuclearplayer/ui';
 
 import { artworkFallbackColor } from '../../design/colors';
+import { hardShadow, THICK_BORDER } from '../../design/depth';
 import type { RankedArtist } from '../../stats/types';
 import { Artwork } from '../shared/Artwork';
 import { formatDuration } from '../shared/format';
@@ -22,11 +23,13 @@ export const CountdownRow: FC<CountdownRowProps> = ({
   delayMs,
 }) => (
   <li
-    className="animate-in fade-in slide-in-from-left-[140%] -spin-in-6 fill-mode-both flex items-center gap-3 ease-[cubic-bezier(0.2,1.5,0.4,1)]"
+    className="animate-in fade-in slide-in-from-left-[140%] -spin-in-6 fill-mode-both flex flex-col items-start gap-2 ease-[cubic-bezier(0.2,1.5,0.4,1)] @5xl:flex-row @5xl:items-center @5xl:gap-3"
     style={animationTiming(delayMs, TOP_ARTIST_TIMELINE.rowDurationMs)}
   >
     <div className="relative shrink-0">
-      <div className="border-border bg-background size-[8.5rem] overflow-hidden rounded-md border-4 shadow-[6px_6px_0_var(--border)]">
+      <div
+        className={`border-border bg-background size-24 overflow-hidden rounded-md @5xl:size-34 ${THICK_BORDER} ${hardShadow(3)}`}
+      >
         <Artwork
           name={artist.name}
           artworkUrl={artist.artworkUrl}
@@ -44,7 +47,7 @@ export const CountdownRow: FC<CountdownRowProps> = ({
     <Box
       variant="secondary"
       shadow="none"
-      className="flex h-auto w-28 flex-col gap-1 px-2 py-1.5 shadow-[3px_3px_0_var(--border)]"
+      className={`flex h-auto w-28 flex-col gap-1 px-2 py-1.5 ${hardShadow(1.5)}`}
     >
       <span className="text-sm leading-tight font-bold wrap-anywhere">
         {artist.name}

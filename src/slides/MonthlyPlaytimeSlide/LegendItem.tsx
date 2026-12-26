@@ -15,7 +15,7 @@ export const LegendItem: FC<LegendItemProps> = ({ artist, delayMs }) => (
     style={animationTiming(delayMs, MONTHLY_TIMELINE.legendItemDurationMs)}
   >
     <span
-      className="border-border size-4 shrink-0 rounded-sm border-2"
+      className="border-border size-4 shrink-0 rounded-sm border-(length:--border-width)"
       style={{ backgroundColor: artist.color }}
     />
     <span className="text-foreground text-base leading-tight font-bold">

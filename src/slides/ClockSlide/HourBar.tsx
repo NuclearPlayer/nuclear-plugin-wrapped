@@ -34,7 +34,7 @@ export const HourBar: FC<HourBarProps> = ({
 }) => (
   <div className="flex h-full flex-1 items-end">
     <div
-      className={`border-border relative w-full rounded-t-sm border-(length:--border-width) border-b-0 ${fillClass(isPeak)}`}
+      className={`border-border relative w-full rounded-t-sm border-x-(length:--border-width) border-t-(length:--border-width) ${fillClass(isPeak)}`}
       style={{
         height: shownHeight(heightPercent, isGrown),
         ...transitionTiming(

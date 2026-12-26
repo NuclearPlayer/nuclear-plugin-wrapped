@@ -14,9 +14,17 @@ export const DeckControls: FC<DeckControlsProps> = ({
   onNext,
 }) => (
   <div className="flex justify-between">
-    <Button variant="secondary" onClick={onBack}>
+    <Button
+      className="pointer-events-auto"
+      variant="secondary"
+      onClick={onBack}
+    >
       Back
     </Button>
-    {hasNext && <Button onClick={onNext}>Next</Button>}
+    {hasNext && (
+      <Button className="pointer-events-auto" onClick={onNext}>
+        Next
+      </Button>
+    )}
   </div>
 );

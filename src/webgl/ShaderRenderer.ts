@@ -1,5 +1,3 @@
-const MAX_PIXEL_RATIO = 2;
-
 const VERTEX_SHADER = `#version 300 es
 in vec2 position;
 void main() {
@@ -16,8 +14,6 @@ export class ShaderRenderer {
   readonly #canvas: HTMLCanvasElement;
   readonly #gl: WebGL2RenderingContext;
   readonly #program: WebGLProgram;
-  readonly #resizeObserver: ResizeObserver;
-  #pixelRatio = 1;
 
   constructor(canvas: HTMLCanvasElement, fragmentShader: string) {
     const gl = canvas.getContext('webgl2');
@@ -29,15 +25,13 @@ export class ShaderRenderer {
     this.#gl = gl;
     this.#program = this.#createProgram(fragmentShader);
     this.#uploadTriangle();
-
-    this.#resizeObserver = new ResizeObserver(() => this.#resize());
-    this.#resizeObserver.observe(canvas);
-    this.#resize();
   }
 
   draw(uniforms: Uniforms) {
+    const pixelRatio = Math.min(window.devicePixelRatio, 2);
+    this.#fitToElement(pixelRatio);
     this.#setUniform('u_resolution', [this.#canvas.width, this.#canvas.height]);
-    this.#setUniform('u_pixelRatio', this.#pixelRatio);
+    this.#setUniform('u_pixelRatio', pixelRatio);
     for (const [name, value] of Object.entries(uniforms)) {
       this.#setUniform(name, value);
     }
@@ -45,7 +39,6 @@ export class ShaderRenderer {
   }
 
   dispose() {
-    this.#resizeObserver.disconnect();
     this.#gl.deleteProgram(this.#program);
   }
 
@@ -94,15 +87,15 @@ export class ShaderRenderer {
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   }
 
-  #resize() {
-    this.#pixelRatio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
-    this.#canvas.width = Math.round(
-      this.#canvas.clientWidth * this.#pixelRatio,
-    );
-    this.#canvas.height = Math.round(
-      this.#canvas.clientHeight * this.#pixelRatio,
-    );
-    this.#gl.viewport(0, 0, this.#canvas.width, this.#canvas.height);
+  #fitToElement(pixelRatio: number) {
+    const width = Math.round(this.#canvas.clientWidth * pixelRatio);
+    const height = Math.round(this.#canvas.clientHeight * pixelRatio);
+    if (this.#canvas.width === width && this.#canvas.height === height) {
+      return;
+    }
+    this.#canvas.width = width;
+    this.#canvas.height = height;
+    this.#gl.viewport(0, 0, width, height);
   }
 
   #setUniform(name: string, value: UniformValue) {

@@ -11,7 +11,7 @@ const LEVEL_FILLS: Record<DayLevel, string> = {
 
 export const cellClasses = (cell: CalendarCell) => {
   if (cell.isTopDay) {
-    return 'bg-accent-cyan border-2 border-border';
+    return 'bg-accent-cyan border-(length:--border-width) border-border';
   }
-  return `${LEVEL_FILLS[cell.level]} border-[1.5px] border-[color-mix(in_oklab,var(--border)_55%,transparent)]`;
+  return `${LEVEL_FILLS[cell.level]} border-[length:calc(var(--border-width)*0.75)] border-border/55`;
 };

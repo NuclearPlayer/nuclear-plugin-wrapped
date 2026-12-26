@@ -2,6 +2,7 @@ import type { FC } from 'react';
 
 import { Box } from '@nuclearplayer/ui';
 
+import { hardShadow } from '../../design/depth';
 import { animationTiming } from '../shared/timing';
 import { HourStamp } from './HourStamp';
 import { CLOCK_TIMELINE } from './timeline';
@@ -14,7 +15,7 @@ export const PeakHeadline: FC<PeakHeadlineProps> = ({ peakHour }) => (
   <Box
     variant="secondary"
     shadow="none"
-    className="animate-in fade-in slide-in-from-left-16 fill-mode-both flex h-auto w-auto shrink-0 flex-col gap-4 self-center px-8 pt-5 pb-8 shadow-[12px_12px_0_var(--border)] ease-out"
+    className={`animate-in fade-in slide-in-from-left-16 fill-mode-both flex h-auto w-auto shrink-0 flex-col gap-4 self-center px-8 pt-5 pb-8 ease-out ${hardShadow(6)}`}
     style={animationTiming(
       CLOCK_TIMELINE.headlineCardDelayMs,
       CLOCK_TIMELINE.entryDurationMs,

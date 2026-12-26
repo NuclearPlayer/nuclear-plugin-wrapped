@@ -15,7 +15,7 @@ export const ShareSlide: FC<ContentSlideProps> = ({ api, stats }) => {
   const isDrawn = useShareCard(api, canvasRef, stats);
 
   return (
-    <SlideFrame api={api} shader={HALFTONE_SHADER} hasChart>
+    <SlideFrame api={api} shader={HALFTONE_SHADER} fillsHeight>
       <div className="flex h-full flex-col items-center gap-6">
         <SlideHeading
           text="Share your year"

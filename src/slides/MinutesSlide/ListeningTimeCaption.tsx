@@ -1,21 +1,11 @@
-import type { FC, ReactNode } from 'react';
+import type { FC } from 'react';
 
 import { Box } from '@nuclearplayer/ui';
 
-import { type ColorToken, CYAN, YELLOW } from '../../design/colors';
 import type { ListeningTime } from '../../stats/types';
 import { formatDays, formatHours } from '../shared/format';
 import { animationTiming } from '../shared/timing';
 import { MINUTES_TIMELINE } from './timeline';
-
-type HighlightProps = {
-  color: ColorToken;
-  children: ReactNode;
-};
-
-const Highlight: FC<HighlightProps> = ({ color, children }) => (
-  <span className={`px-2 ${color.className}`}>{children}</span>
-);
 
 type ListeningTimeCaptionProps = {
   listeningTime: ListeningTime;
@@ -33,8 +23,13 @@ export const ListeningTimeCaption: FC<ListeningTimeCaptionProps> = ({
     )}
   >
     That's{' '}
-    <Highlight color={YELLOW}>{formatHours(listeningTime.hours)}</Highlight> or{' '}
-    <Highlight color={CYAN}>{formatDays(listeningTime.days)}</Highlight> of
-    music
+    <span className="surface-accent-yellow px-2">
+      {formatHours(listeningTime.hours)}
+    </span>{' '}
+    or{' '}
+    <span className="surface-accent-cyan px-2">
+      {formatDays(listeningTime.days)}
+    </span>{' '}
+    of music
   </Box>
 );

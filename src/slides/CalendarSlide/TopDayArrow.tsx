@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 
+import { hardShadow } from '../../design/depth';
 import { animationTiming } from '../shared/timing';
 import { CALENDAR_TIMELINE } from './timeline';
 
@@ -23,13 +24,15 @@ const alignment = (column: number, weekCount: number) => {
 
 export const TopDayArrow: FC<TopDayArrowProps> = ({ column, weekCount }) => (
   <div
-    className={`animate-in fade-in slide-in-from-top-6 fill-mode-both pointer-events-none absolute bottom-[calc(100%-2px)] z-10 flex flex-col ease-out ${alignment(column, weekCount)}`}
+    className={`animate-in fade-in slide-in-from-top-6 fill-mode-both pointer-events-none absolute bottom-full z-10 flex flex-col ease-out ${alignment(column, weekCount)}`}
     style={animationTiming(
       CALENDAR_TIMELINE.topDayArrowDelayMs,
       CALENDAR_TIMELINE.topDayArrowDurationMs,
     )}
   >
-    <span className="surface-accent-cyan border-border rounded-md border-2 px-2 py-0.5 text-sm font-bold whitespace-nowrap uppercase shadow-[3px_3px_0_var(--border)]">
+    <span
+      className={`surface-accent-cyan border-border rounded-md border-(length:--border-width) px-2 py-0.5 text-sm font-bold whitespace-nowrap uppercase ${hardShadow(1.5)}`}
+    >
       Top day
     </span>
     <svg

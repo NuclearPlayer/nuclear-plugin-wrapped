@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 
 import { rankColor } from '../../design/colors';
+import { hardShadow, THICK_BORDER } from '../../design/depth';
 import { animationTiming } from './timing';
 
 type RankStickerSize = 'hero' | 'row' | 'compactRow';
@@ -25,7 +26,7 @@ export const RankSticker: FC<RankStickerProps> = ({
   durationMs,
 }) => (
   <span
-    className={`animate-in zoom-in-0 spin-in-90 fill-mode-both border-border absolute z-10 flex -rotate-6 items-center justify-center rounded-md border-4 leading-none font-bold shadow-[4px_4px_0_var(--border)] ease-[cubic-bezier(0.2,1.6,0.4,1)] ${SIZE_CLASSES[size]} ${rankColor(rank).className}`}
+    className={`animate-in zoom-in-0 spin-in-90 fill-mode-both border-border absolute z-10 flex -rotate-6 items-center justify-center rounded-md leading-none font-bold ease-[cubic-bezier(0.2,1.6,0.4,1)] ${SIZE_CLASSES[size]} ${rankColor(rank).className} ${THICK_BORDER} ${hardShadow(2)}`}
     style={animationTiming(delayMs, durationMs)}
   >
     {rank}

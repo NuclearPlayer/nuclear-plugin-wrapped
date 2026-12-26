@@ -9,7 +9,7 @@ type ArtistLegendProps = {
 };
 
 export const ArtistLegend: FC<ArtistLegendProps> = ({ artists }) => (
-  <ul className="border-border flex shrink-0 flex-wrap gap-x-5 gap-y-2 border-t-2 pt-3">
+  <ul className="border-border flex shrink-0 flex-wrap gap-x-5 gap-y-2 border-t-(length:--border-width) pt-3">
     {artists.map((artist, index) => (
       <LegendItem
         key={artist.key}

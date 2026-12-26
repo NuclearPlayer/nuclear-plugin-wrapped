@@ -29,7 +29,7 @@ export const DayCell: FC<DayCellProps> = ({ cell, weekCount }) => (
     }}
   >
     <div
-      className={`animate-in zoom-in-0 fill-mode-both size-full rounded-[4px] ${cellClasses(cell)}`}
+      className={`animate-in zoom-in-0 fill-mode-both size-full rounded-sm ${cellClasses(cell)}`}
       style={{
         ...animationTiming(
           cellDelayMs(cell.column, weekCount),

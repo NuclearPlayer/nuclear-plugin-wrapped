@@ -8,13 +8,13 @@ import { type Shader, SlideBackground } from '../backgrounds/SlideBackground';
 type SlideFrameProps = {
   api: NuclearPluginAPI;
   shader: Shader;
-  hasChart?: boolean;
+  fillsHeight?: boolean;
   children: ReactNode;
 };
 
-const heightClasses = (hasChart: boolean) => {
-  if (hasChart) {
-    return 'h-full min-h-[600px]';
+const heightClasses = (fillsHeight: boolean) => {
+  if (fillsHeight) {
+    return 'h-full min-h-150';
   }
   return 'flex min-h-full flex-col';
 };
@@ -22,13 +22,15 @@ const heightClasses = (hasChart: boolean) => {
 export const SlideFrame: FC<SlideFrameProps> = ({
   api,
   shader,
-  hasChart = false,
+  fillsHeight = false,
   children,
 }) => (
-  <section className="relative h-full overflow-hidden">
+  <section className="@container relative h-full overflow-hidden">
     <SlideBackground api={api} shader={shader} />
     <ScrollableArea viewportClassName="overflow-x-hidden">
-      <div className={`shrink-0 px-6 pt-14 pb-20 ${heightClasses(hasChart)}`}>
+      <div
+        className={`shrink-0 px-6 pt-14 pb-20 ${heightClasses(fillsHeight)}`}
+      >
         {children}
       </div>
     </ScrollableArea>

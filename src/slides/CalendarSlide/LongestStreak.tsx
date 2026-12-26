@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 
+import { hardShadow } from '../../design/depth';
 import { animationTiming } from '../shared/timing';
 import { CALENDAR_TIMELINE, type CalendarTimeline } from './timeline';
 
@@ -27,7 +28,7 @@ export const LongestStreak: FC<LongestStreakProps> = ({
     )}
   >
     <span
-      className={`animate-in fade-in zoom-in-200 fill-mode-both surface-accent-purple border-border rounded-md border-(length:--border-width) px-3 py-1 text-2xl tracking-tight uppercase shadow-[3px_3px_0_var(--border)] ease-out`}
+      className={`animate-in fade-in zoom-in-200 fill-mode-both surface-accent-purple border-border rounded-md border-(length:--border-width) px-3 py-1 text-2xl tracking-tight uppercase ease-out ${hardShadow(1.5)}`}
       style={animationTiming(
         timeline.stampDelayMs,
         CALENDAR_TIMELINE.stampDurationMs,

@@ -29,7 +29,7 @@ export const StreakHighlight: FC<StreakHighlightProps> = ({
   return (
     <div
       ref={ref}
-      className={`bg-accent-purple pointer-events-none -mx-0.5 -my-[3px] rounded-[6px]`}
+      className="bg-foreground pointer-events-none -m-0.5 rounded-sm"
       style={{
         gridColumn: weekLine(segment.column),
         gridRow: `${dayRow(segment.firstRow)} / ${dayRow(segment.lastRow + 1)}`,

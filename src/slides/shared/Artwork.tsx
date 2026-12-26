@@ -1,6 +1,6 @@
 import { type FC, useState } from 'react';
 
-import { type ColorToken } from '../../design/colors';
+import type { ColorToken } from '../../design/colors';
 
 type ArtworkProps = {
   name: string;

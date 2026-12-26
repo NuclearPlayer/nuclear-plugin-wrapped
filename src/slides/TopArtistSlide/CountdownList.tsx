@@ -16,7 +16,7 @@ export const CountdownList: FC<CountdownListProps> = ({ runnersUp }) => (
       delayMs={TOP_ARTIST_TIMELINE.headingDelayMs}
       durationMs={TOP_ARTIST_TIMELINE.headingDurationMs}
     />
-    <ol className="flex max-w-136 flex-wrap gap-x-6 gap-y-7">
+    <ol className="grid grid-cols-2 gap-x-6 gap-y-5 @5xl:gap-y-7">
       {runnersUp.map((artist, index) => (
         <CountdownRow
           key={artist.name}

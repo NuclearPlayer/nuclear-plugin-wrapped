@@ -2,8 +2,8 @@ import type { FC } from 'react';
 
 import { Box } from '@nuclearplayer/ui';
 
-import { formatDuration } from '../shared/format';
-import { longMonthName } from '../shared/format';
+import { hardShadow } from '../../design/depth';
+import { formatDuration, longMonthName } from '../shared/format';
 import type { ChartSeries } from './chartSeries';
 import type { MonthRow } from './monthRows';
 
@@ -42,7 +42,7 @@ export const SegmentTooltip: FC<SegmentTooltipProps> = ({
     <Box
       variant="secondary"
       shadow="none"
-      className="flex h-auto w-max max-w-64 flex-col gap-0.5 border-2 px-3 py-2 shadow-[4px_4px_0_var(--border)]"
+      className={`flex h-auto w-max max-w-64 flex-col gap-0.5 px-3 py-2 ${hardShadow(2)}`}
     >
       <p className="text-base leading-tight font-bold wrap-break-word">
         {segment.name}

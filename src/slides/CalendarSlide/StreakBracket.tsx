@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 
+import { hardShadow } from '../../design/depth';
 import { formatDateRange } from '../shared/format';
 import { animationTiming } from '../shared/timing';
 import { useEntryAnimation } from '../shared/useEntryAnimation';
@@ -60,17 +61,17 @@ export const StreakBracket: FC<StreakBracketProps> = ({
     >
       <div
         ref={lineRef}
-        className="border-border h-[9px] self-stretch rounded-b-[3px] border-[3px] border-t-0"
+        className="border-border h-2 self-stretch rounded-b-sm border-x-(length:--border-width) border-b-(length:--border-width)"
       />
       <div
-        className="animate-in fade-in fill-mode-both bg-border h-[7px] w-[3px] self-center"
+        className="animate-in fade-in fill-mode-both bg-border h-2 w-0.5 self-center"
         style={animationTiming(
           timeline.stemDelayMs,
           CALENDAR_TIMELINE.stemDurationMs,
         )}
       />
       <span
-        className={`animate-in fade-in zoom-in-90 slide-in-from-top-2 fill-mode-both surface-accent-purple border-border -rotate-[1.5deg] rounded-md border-2 px-2 py-0.5 text-sm font-bold whitespace-nowrap uppercase shadow-[3px_3px_0_var(--border)]`}
+        className={`animate-in fade-in zoom-in-90 slide-in-from-top-2 fill-mode-both surface-accent-purple border-border -rotate-1 rounded-md border-(length:--border-width) px-2 py-0.5 text-sm font-bold whitespace-nowrap uppercase ${hardShadow(1.5)}`}
         style={{
           ...animationTiming(
             timeline.tagDelayMs,

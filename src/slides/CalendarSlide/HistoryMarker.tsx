@@ -29,10 +29,10 @@ export const HistoryMarker: FC = () => {
     >
       <div
         ref={lineRef}
-        className="border-border absolute -top-1 -bottom-1 left-[3px] origin-top border-l-2 border-dashed"
+        className="border-border absolute -top-1 -bottom-1 left-1/2 origin-top border-l-(length:--border-width) border-dashed"
       />
       <span
-        className={`animate-in fade-in zoom-in-90 slide-in-from-left-2 fill-mode-both surface-accent-yellow border-border absolute bottom-full left-[3px] mb-1 rounded-md rounded-bl-none border-2 px-2 py-0.5 text-xs font-bold whitespace-nowrap uppercase`}
+        className="animate-in fade-in zoom-in-90 slide-in-from-left-2 fill-mode-both surface-accent-yellow border-border absolute bottom-full left-1/2 mb-1 rounded-t-md rounded-br-md border-(length:--border-width) px-2 py-0.5 text-xs font-bold whitespace-nowrap uppercase"
         style={{
           ...animationTiming(
             CALENDAR_TIMELINE.historyTagDelayMs,

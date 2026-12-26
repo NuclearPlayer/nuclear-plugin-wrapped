@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
-import { animationTiming } from '../shared/timing';
-import { transitionTiming } from '../shared/timing';
+import { THICK_BORDER } from '../../design/depth';
+import { animationTiming, transitionTiming } from '../shared/timing';
 import { SKIP_TIMELINE, SWEEP_EASING } from './timeline';
 import { UsualSkipSticker } from './UsualSkipSticker';
 
@@ -32,7 +32,9 @@ export const Playhead: FC<PlayheadProps> = ({
       ),
     }}
   >
-    <span className="bg-background border-border absolute top-1/2 left-1/2 size-5 -translate-1/2 rounded-full border-4" />
+    <span
+      className={`bg-background border-border absolute top-1/2 left-1/2 size-5 -translate-1/2 rounded-full ${THICK_BORDER}`}
+    />
     <UsualSkipSticker medianMs={medianMs} percent={medianPercent} />
   </div>
 );

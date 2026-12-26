@@ -2,8 +2,7 @@ import type { FC } from 'react';
 
 import { SOUND_RINGS_SHADER } from '../../backgrounds/soundRingsShader';
 import type { RankedTrack } from '../../stats/types';
-import { formatPlays } from '../shared/format';
-import { formatDuration } from '../shared/format';
+import { formatDuration, formatPlays } from '../shared/format';
 import { SlideHeading } from '../shared/SlideHeading';
 import { SlideFrame } from '../SlideFrame';
 import type { ContentSlideProps } from '../types';

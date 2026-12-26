@@ -2,6 +2,7 @@ import type { FC } from 'react';
 
 import { Box } from '@nuclearplayer/ui';
 
+import { hardShadow } from '../../design/depth';
 import type { HourlyListening } from '../../stats/types';
 import { animationTiming } from '../shared/timing';
 import { useTimelineFlag } from '../shared/useTimelineFlag';
@@ -20,7 +21,7 @@ export const HourChart: FC<HourChartProps> = ({ listening }) => {
     <Box
       variant="secondary"
       shadow="none"
-      className="animate-in fade-in slide-in-from-right-16 fill-mode-both flex h-auto w-auto min-w-0 flex-1 flex-col px-6 pt-16 pb-4 shadow-[12px_12px_0_var(--border)] ease-out"
+      className={`animate-in fade-in slide-in-from-right-16 fill-mode-both flex h-auto w-auto min-w-0 flex-1 flex-col px-6 pt-16 pb-4 ease-out ${hardShadow(6)}`}
       style={animationTiming(
         CLOCK_TIMELINE.chartCardDelayMs,
         CLOCK_TIMELINE.entryDurationMs,

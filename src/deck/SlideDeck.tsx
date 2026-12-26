@@ -40,7 +40,7 @@ export const SlideDeck: FC<SlideDeckProps> = ({
         onSelect={onSelect}
       />
     </div>
-    <div className="absolute inset-x-6 bottom-6">
+    <div className="pointer-events-none absolute inset-x-6 bottom-6">
       <DeckControls hasNext={hasNext} onBack={onBack} onNext={onNext} />
     </div>
   </div>

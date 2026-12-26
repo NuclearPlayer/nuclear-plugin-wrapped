@@ -2,6 +2,7 @@ import type { FC } from 'react';
 
 import { Box } from '@nuclearplayer/ui';
 
+import { hardShadow } from '../../design/depth';
 import { animationTiming } from '../shared/timing';
 import { MinutesCount } from './MinutesCount';
 import { MINUTES_TIMELINE } from './timeline';
@@ -28,7 +29,7 @@ export const MinutesCard: FC<MinutesCardProps> = ({ minutes }) => (
       <Box
         variant="secondary"
         shadow="none"
-        className="flex h-auto w-auto items-baseline gap-5 px-10 pt-4 pb-6 shadow-[12px_12px_0_var(--border)]"
+        className={`flex h-auto w-auto items-baseline gap-5 px-10 pt-4 pb-6 ${hardShadow(6)}`}
       >
         <MinutesCount minutes={minutes} />
         <span

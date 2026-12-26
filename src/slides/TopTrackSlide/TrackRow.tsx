@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import { Box } from '@nuclearplayer/ui';
 
 import { artworkFallbackColor } from '../../design/colors';
+import { hardShadow } from '../../design/depth';
 import type { RankedTrack } from '../../stats/types';
 import { Artwork } from '../shared/Artwork';
 import { RankSticker } from '../shared/RankSticker';
@@ -26,11 +27,11 @@ export const TrackRow: FC<TrackRowProps> = ({
     <Box
       variant="secondary"
       shadow="none"
-      className="animate-in fade-in slide-in-from-bottom-6 fill-mode-both h-auto items-center gap-3 p-1.5 pr-3 shadow-[4px_4px_0_var(--border)] ease-[cubic-bezier(0.2,1.5,0.4,1)]"
+      className={`animate-in fade-in slide-in-from-bottom-6 fill-mode-both h-auto items-center gap-3 p-1.5 pr-3 ease-[cubic-bezier(0.2,1.5,0.4,1)] ${hardShadow(2)}`}
       style={animationTiming(delayMs, TOP_TRACK_TIMELINE.rowDurationMs)}
     >
       <div className="relative shrink-0">
-        <div className="border-border size-12 overflow-hidden rounded-sm border-2">
+        <div className="border-border size-12 overflow-hidden rounded-sm border-(length:--border-width)">
           <Artwork
             name={track.title}
             artworkUrl={track.artworkUrl}

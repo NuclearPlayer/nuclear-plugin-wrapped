@@ -7,8 +7,7 @@ import type {
   RankedTrack,
   WrappedStats,
 } from '../../../stats/types';
-import { formatCount, formatDayCount } from '../../shared/format';
-import { formatHour } from '../../shared/format';
+import { formatCount, formatDayCount, formatHour } from '../../shared/format';
 
 export type StatLine = {
   label: string;

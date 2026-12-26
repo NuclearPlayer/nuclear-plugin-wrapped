@@ -38,7 +38,7 @@ export const SkipWaveform: FC<SkipWaveformProps> = ({ wave }) => {
           bins={wave.bins}
           peak={wave.peak}
           isGrown={isGrown}
-          barClassName="bg-primary border-border border-2"
+          barClassName="bg-primary border-border border-(length:--border-width)"
         />
       </PlayedClip>
       <Playhead
