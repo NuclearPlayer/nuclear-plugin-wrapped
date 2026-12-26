@@ -10,7 +10,11 @@ type ShaderCanvasProps = {
   onError: (error: Error) => void;
 };
 
-export const ShaderCanvas: FC<ShaderCanvasProps> = ({ shader, uniforms, onError }) => {
+export const ShaderCanvas: FC<ShaderCanvasProps> = ({
+  shader,
+  uniforms,
+  onError,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const renderer = useShaderRenderer(canvasRef, shader, onError);
 
@@ -18,5 +22,7 @@ export const ShaderCanvas: FC<ShaderCanvasProps> = ({ shader, uniforms, onError 
     renderer?.draw({ ...uniforms, u_time: seconds });
   });
 
-  return <canvas ref={canvasRef} className="absolute inset-0 block size-full" />;
+  return (
+    <canvas ref={canvasRef} className="absolute inset-0 block size-full" />
+  );
 };

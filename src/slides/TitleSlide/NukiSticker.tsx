@@ -1,13 +1,17 @@
 import type { FC } from 'react';
 
-import { NUKI_IMAGE_URL } from '../../config';
+import { NUKI_RECEIPT_URL } from '../../config';
+import { animationTiming } from '../shared/timing';
 import { TITLE_TIMELINE } from './timeline';
 
 export const NukiSticker: FC = () => (
   <img
-    src={NUKI_IMAGE_URL}
+    src={NUKI_RECEIPT_URL}
     alt=""
-    className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both w-60 shrink-0 duration-500 ease-out drop-shadow-[6px_6px_0_var(--border)]"
-    style={{ animationDelay: `${TITLE_TIMELINE.nukiDelayMs}ms` }}
+    className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both aspect-square w-60 shrink-0 object-contain object-bottom drop-shadow-[6px_6px_0_var(--border)] ease-out"
+    style={animationTiming(
+      TITLE_TIMELINE.nukiDelayMs,
+      TITLE_TIMELINE.entryDurationMs,
+    )}
   />
 );

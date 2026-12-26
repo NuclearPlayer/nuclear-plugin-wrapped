@@ -8,13 +8,15 @@ type DeckControlsProps = {
   onNext: () => void;
 };
 
-export const DeckControls: FC<DeckControlsProps> = ({ hasNext, onBack, onNext }) => (
+export const DeckControls: FC<DeckControlsProps> = ({
+  hasNext,
+  onBack,
+  onNext,
+}) => (
   <div className="flex justify-between">
     <Button variant="secondary" onClick={onBack}>
       Back
     </Button>
-    <Button onClick={onNext} disabled={!hasNext}>
-      Next
-    </Button>
+    {hasNext && <Button onClick={onNext}>Next</Button>}
   </div>
 );

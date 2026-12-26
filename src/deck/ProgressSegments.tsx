@@ -13,7 +13,11 @@ const segmentFill = (index: number, current: number) => {
   return 'bg-muted';
 };
 
-export const ProgressSegments: FC<ProgressSegmentsProps> = ({ count, current, onSelect }) => (
+export const ProgressSegments: FC<ProgressSegmentsProps> = ({
+  count,
+  current,
+  onSelect,
+}) => (
   <div className="flex gap-2">
     {Array.from({ length: count }, (_, index) => (
       <button

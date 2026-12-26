@@ -1,14 +1,15 @@
 import type { NuclearPlugin } from '@nuclearplayer/plugin-sdk';
 
-import { VIEW_ICON, VIEW_ID, VIEW_TITLE } from './config';
 import { WrappedView } from './WrappedView';
+
+const VIEW_ID = 'wrapped';
 
 const plugin: NuclearPlugin = {
   onEnable(api) {
     api.Views.register({
       id: VIEW_ID,
-      title: VIEW_TITLE,
-      icon: VIEW_ICON,
+      title: 'Wrapped',
+      icon: 'Gift',
       routes: [{ path: '/', component: WrappedView }],
     });
   },

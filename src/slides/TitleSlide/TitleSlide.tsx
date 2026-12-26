@@ -1,33 +1,38 @@
 import type { FC } from 'react';
 
+import type { NuclearPluginAPI } from '@nuclearplayer/plugin-sdk';
 import { Button } from '@nuclearplayer/ui';
 
-import { HalftoneBackground } from './HalftoneBackground';
+import { HALFTONE_SHADER } from '../../backgrounds/halftoneShader';
+import { SlideBackground } from '../../backgrounds/SlideBackground';
+import { animationTiming } from '../shared/timing';
+import { FadeInPlace } from './FadeInPlace';
 import { NukiSticker } from './NukiSticker';
 import { TITLE_TIMELINE } from './timeline';
 import { YearStamp } from './YearStamp';
 
 type TitleSlideProps = {
-  year: number;
+  api: NuclearPluginAPI;
   onStart: () => void;
-  onError: (error: Error) => void;
 };
 
-export const TitleSlide: FC<TitleSlideProps> = ({ year, onStart, onError }) => (
-  <section className="bg-background relative flex h-full min-h-[600px] items-center justify-center overflow-hidden">
-    <HalftoneBackground onError={onError} />
+export const TitleSlide: FC<TitleSlideProps> = ({ api, onStart }) => (
+  <section className="bg-background relative flex h-full items-center justify-center overflow-hidden">
+    <SlideBackground api={api} shader={HALFTONE_SHADER} />
     <div className="relative flex items-end gap-12">
       <div className="flex flex-col items-start gap-2">
-        <p
-          className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both text-foreground text-5xl font-black tracking-tight uppercase duration-500 ease-out"
-          style={{ animationDelay: `${TITLE_TIMELINE.kickerDelayMs}ms` }}
-        >
-          Nuclear Wrapped
+        <p className="text-foreground text-5xl font-bold tracking-tight uppercase">
+          <FadeInPlace delayMs={TITLE_TIMELINE.headingDelayMs}>
+            Nuclear Wrapped
+          </FadeInPlace>
         </p>
-        <YearStamp year={year} />
+        <YearStamp />
         <div
-          className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both pt-6 duration-500 ease-out"
-          style={{ animationDelay: `${TITLE_TIMELINE.startButtonDelayMs}ms` }}
+          className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both pt-6 ease-out"
+          style={animationTiming(
+            TITLE_TIMELINE.startButtonDelayMs,
+            TITLE_TIMELINE.entryDurationMs,
+          )}
         >
           <Button size="lg" onClick={onStart}>
             Start

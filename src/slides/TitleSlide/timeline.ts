@@ -1,5 +1,6 @@
 export const TITLE_TIMELINE = {
-  kickerDelayMs: 200,
+  entryDurationMs: 500,
+  headingDelayMs: 200,
   firstDigitDelayMs: 300,
   digitStaggerMs: 110,
   nukiDelayMs: 850,

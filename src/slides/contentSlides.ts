@@ -1,13 +1,19 @@
-import type { FC } from 'react';
+import { CalendarSlide } from './CalendarSlide/CalendarSlide';
+import { ClockSlide } from './ClockSlide/ClockSlide';
+import { MinutesSlide } from './MinutesSlide/MinutesSlide';
+import { MonthlyPlaytimeSlide } from './MonthlyPlaytimeSlide/MonthlyPlaytimeSlide';
+import { ShareSlide } from './ShareSlide/ShareSlide';
+import { SkipSlide } from './SkipSlide/SkipSlide';
+import { TopArtistSlide } from './TopArtistSlide/TopArtistSlide';
+import { TopTrackSlide } from './TopTrackSlide/TopTrackSlide';
 
-import { EmptySlide } from './EmptySlide';
-
-export type ContentSlide = {
-  id: string;
-  Component: FC;
-};
-
-export const CONTENT_SLIDES: ContentSlide[] = [
-  { id: 'placeholder-1', Component: EmptySlide },
-  { id: 'placeholder-2', Component: EmptySlide },
+export const CONTENT_SLIDES = [
+  MinutesSlide,
+  CalendarSlide,
+  ClockSlide,
+  TopArtistSlide,
+  MonthlyPlaytimeSlide,
+  TopTrackSlide,
+  SkipSlide,
+  ShareSlide,
 ];

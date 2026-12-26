@@ -1,18 +1,38 @@
 import { useState } from 'react';
 
+export type WipeDirection = 'forward' | 'back';
+
+type SlidePosition = {
+  index: number;
+  direction: WipeDirection;
+};
+
+const directionBetween = (from: number, to: number): WipeDirection => {
+  if (to < from) {
+    return 'back';
+  }
+  return 'forward';
+};
+
 export const useSlideNavigation = (slideCount: number) => {
-  const [index, setIndex] = useState(0);
-  const lastIndex = slideCount - 1;
+  const [{ index, direction }, setPosition] = useState<SlidePosition>({
+    index: 0,
+    direction: 'forward',
+  });
 
   const goTo = (target: number) => {
-    setIndex(Math.min(Math.max(target, 0), lastIndex));
+    setPosition({
+      index: Math.max(target, 0),
+      direction: directionBetween(index, target),
+    });
   };
 
   return {
     index,
+    direction,
     goTo,
     next: () => goTo(index + 1),
     previous: () => goTo(index - 1),
-    hasNext: index < lastIndex,
+    hasNext: index < slideCount - 1,
   };
 };

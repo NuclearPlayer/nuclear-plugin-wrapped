@@ -1,42 +1,68 @@
-import { useCallback } from 'react';
-
 import type { CustomViewComponent } from '@nuclearplayer/plugin-sdk';
+import { EmptyState } from '@nuclearplayer/ui';
 
+import { CircleWipe } from './deck/CircleWipe';
 import { SlideDeck } from './deck/SlideDeck';
 import { useSlideNavigation } from './deck/useSlideNavigation';
 import { CONTENT_SLIDES } from './slides/contentSlides';
 import { TitleSlide } from './slides/TitleSlide/TitleSlide';
+import { useWrappedStats } from './useWrappedStats';
 
-const TITLE_SLIDE_INDEX = 0;
-const FIRST_CONTENT_SLIDE_INDEX = 1;
+const NO_STATS_MESSAGES = {
+  pending: 'Loading your year…',
+  error: 'Could not load your listening history.',
+  success: 'No listening history in 2026 yet.',
+};
+
+const screenFor = (index: number) => {
+  if (index === 0) {
+    return 'title';
+  }
+  return 'deck';
+};
 
 export const WrappedView: CustomViewComponent = ({ api }) => {
-  const navigation = useSlideNavigation(FIRST_CONTENT_SLIDE_INDEX + CONTENT_SLIDES.length);
+  const navigation = useSlideNavigation(CONTENT_SLIDES.length + 1);
+  const { data: stats, status, error } = useWrappedStats(api);
 
-  const logBackgroundError = useCallback(
-    (error: Error) => api.Logger.error(`Wrapped background failed: ${error.message}`),
-    [api],
-  );
+  const renderSlide = (contentIndex: number) => {
+    if (!stats) {
+      return (
+        <EmptyState
+          className="h-full"
+          title={NO_STATS_MESSAGES[status]}
+          description={error?.message}
+        />
+      );
+    }
+    const Slide = CONTENT_SLIDES[contentIndex];
+    return <Slide api={api} stats={stats} />;
+  };
 
-  if (navigation.index === TITLE_SLIDE_INDEX) {
+  const renderScreen = (screen: 'title' | 'deck') => {
+    if (screen === 'title') {
+      return <TitleSlide api={api} onStart={() => navigation.goTo(1)} />;
+    }
     return (
-      <TitleSlide year={new Date().getFullYear()} onStart={navigation.next} onError={logBackgroundError} />
+      <SlideDeck
+        slideCount={CONTENT_SLIDES.length}
+        current={Math.max(navigation.index - 1, 0)}
+        direction={navigation.direction}
+        hasNext={navigation.hasNext}
+        onSelect={(index) => navigation.goTo(index + 1)}
+        onBack={navigation.previous}
+        onNext={navigation.next}
+        renderSlide={renderSlide}
+      />
     );
-  }
-
-  const contentIndex = navigation.index - FIRST_CONTENT_SLIDE_INDEX;
-  const { id, Component } = CONTENT_SLIDES[contentIndex];
+  };
 
   return (
-    <SlideDeck
-      slideCount={CONTENT_SLIDES.length}
-      current={contentIndex}
-      hasNext={navigation.hasNext}
-      onSelect={(index) => navigation.goTo(FIRST_CONTENT_SLIDE_INDEX + index)}
-      onBack={navigation.previous}
-      onNext={navigation.next}
-    >
-      <Component key={id} />
-    </SlideDeck>
+    <CircleWipe
+      className="h-full min-h-[600px]"
+      layerKey={screenFor(navigation.index)}
+      direction={navigation.direction}
+      renderLayer={renderScreen}
+    />
   );
 };

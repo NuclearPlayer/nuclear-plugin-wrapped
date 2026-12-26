@@ -3,7 +3,7 @@ import { type RefObject, useEffect, useState } from 'react';
 import { ShaderRenderer } from './ShaderRenderer';
 
 export const useShaderRenderer = (
-  canvasRef: RefObject<HTMLCanvasElement | null>,
+  canvasRef: RefObject<HTMLCanvasElement>,
   shader: string,
   onError: (error: Error) => void,
 ) => {

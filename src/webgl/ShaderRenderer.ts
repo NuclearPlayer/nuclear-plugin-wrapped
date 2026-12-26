@@ -47,7 +47,6 @@ export class ShaderRenderer {
   dispose() {
     this.#resizeObserver.disconnect();
     this.#gl.deleteProgram(this.#program);
-    this.#gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 
   #createProgram(fragmentShader: string) {
@@ -58,7 +57,9 @@ export class ShaderRenderer {
     gl.linkProgram(program);
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      throw new Error(`Shader linking failed: ${gl.getProgramInfoLog(program)}`);
+      throw new Error(
+        `Shader linking failed: ${gl.getProgramInfoLog(program)}`,
+      );
     }
 
     gl.useProgram(program);
@@ -76,7 +77,9 @@ export class ShaderRenderer {
     gl.compileShader(shader);
 
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      throw new Error(`Shader compilation failed: ${gl.getShaderInfoLog(shader)}`);
+      throw new Error(
+        `Shader compilation failed: ${gl.getShaderInfoLog(shader)}`,
+      );
     }
     return shader;
   }
@@ -93,8 +96,12 @@ export class ShaderRenderer {
 
   #resize() {
     this.#pixelRatio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
-    this.#canvas.width = Math.round(this.#canvas.clientWidth * this.#pixelRatio);
-    this.#canvas.height = Math.round(this.#canvas.clientHeight * this.#pixelRatio);
+    this.#canvas.width = Math.round(
+      this.#canvas.clientWidth * this.#pixelRatio,
+    );
+    this.#canvas.height = Math.round(
+      this.#canvas.clientHeight * this.#pixelRatio,
+    );
     this.#gl.viewport(0, 0, this.#canvas.width, this.#canvas.height);
   }
 

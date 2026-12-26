@@ -1,10 +1,12 @@
-export const HALFTONE_SHADER = `#version 300 es
+import type { Shader } from './SlideBackground';
+
+const source = `#version 300 es
 precision highp float;
 
 uniform float u_pixelRatio;
 uniform float u_time;
 uniform vec3 u_background;
-uniform vec3 u_dots;
+uniform vec3 u_ink;
 
 out vec4 fragColor;
 
@@ -21,6 +23,14 @@ void main() {
   float edgeSoftness = 1.0 / spacing;
   float insideDot = 1.0 - smoothstep(radius - edgeSoftness, radius, length(positionInCell));
 
-  fragColor = vec4(mix(u_background, u_dots, insideDot * DOT_OPACITY), 1.0);
+  fragColor = vec4(mix(u_background, u_ink, insideDot * DOT_OPACITY), 1.0);
 }
 `;
+
+export const HALFTONE_SHADER: Shader = {
+  source,
+  colors: {
+    u_background: '--background',
+    u_ink: '--border',
+  },
+};

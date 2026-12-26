@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "printWidth": 80,
+  "sortImports": {
+    "customGroups": [
+      {
+        "groupName": "nuclearplayer",
+        "elementNamePattern": ["@nuclearplayer/**"]
+      }
+    ],
+    "groups": [
+      "builtin",
+      { "newlinesBetween": false },
+      ["external", "internal", "subpath"],
+      "nuclearplayer",
+      ["parent", "sibling", "index"],
+      "unknown"
+    ]
+  },
+  "sortTailwindcss": {},
+  "ignorePatterns": ["*.json", "*.md"]
+}
